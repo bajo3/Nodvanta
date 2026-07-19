@@ -10,11 +10,35 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nodvanta — Software que escala tu negocio",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.nodvanta.com"
+  ),
+  title: "Nodvanta — Sistemas, automatización e IA",
   description:
-    "CRM, automatizaciones, webs premium e integraciones a medida. Nodvanta construye las soluciones de software que tu empresa necesita para crecer.",
+    "CRM, automatizaciones, agentes de IA, herramientas internas y experiencias web construidas alrededor de operaciones reales.",
   icons: {
     icon: "/logo.svg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    title: "Nodvanta — Sistemas, automatización e IA",
+    description: "Software que ordena negocios y automatiza trabajo real.",
+    siteName: "Nodvanta",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Nodvanta — Software que ordena negocios y automatiza trabajo real",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nodvanta — Sistemas, automatización e IA",
+    description: "Software que ordena negocios y automatiza trabajo real.",
+    images: ["/og.png"],
   },
 };
 

@@ -1,49 +1,60 @@
-import { Zap, HeartHandshake, Layers } from "lucide-react";
+import { HeartHandshake, Layers, SearchCheck, Zap } from "lucide-react";
 
-const values = [
+const steps = [
   {
-    icon: Zap,
-    title: "Implementación rápida",
-    description:
-      "De la reunión inicial al primer resultado en semanas, no en meses.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Soporte cercano",
-    description:
-      "Un equipo que responde y acompaña, no un ticket perdido en una cola.",
+    icon: SearchCheck,
+    label: "Entender",
+    title: "Mapeamos el proceso real",
+    description: "Personas, planillas, mensajes y decisiones: vemos cómo funciona hoy, sin suposiciones.",
   },
   {
     icon: Layers,
-    title: "Stack moderno",
-    description:
-      "Arquitectura pensada para escalar junto a tu empresa, sin deuda técnica.",
+    label: "Construir",
+    title: "Diseñamos el núcleo útil",
+    description: "Priorizamos el recorrido que más tiempo ahorra y lo convertimos en una primera versión usable.",
+  },
+  {
+    icon: Zap,
+    label: "Automatizar",
+    title: "Conectamos los puntos",
+    description: "Agregamos reglas, mensajes y alertas donde realmente reducen trabajo y errores.",
+  },
+  {
+    icon: HeartHandshake,
+    label: "Acompañar",
+    title: "Mejoramos con el uso",
+    description: "El sistema evoluciona con el equipo, a partir de datos y necesidades concretas.",
   },
 ];
 
 export default function Narrative() {
   return (
-    <section id="nosotros" className="px-6 py-24">
+    <section id="nosotros" className="scroll-mt-20 bg-white px-6 py-24">
       <div className="mx-auto max-w-container">
-        <h2 className="text-center text-3xl font-bold text-foreground md:text-4xl">
-          Por qué Nodvanta
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-center text-secondary">
-          No vendemos software genérico: construimos las herramientas que tu
-          negocio realmente necesita.
-        </p>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Cómo trabajamos</p>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            Del problema operativo al software funcionando.
+          </h2>
+          <p className="mt-5 text-secondary">
+            Avanzamos por etapas concretas para que el resultado se pueda probar,
+            medir y mejorar desde temprano.
+          </p>
+        </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
-          {values.map((value) => (
-            <div key={value.title} className="text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-muted">
-                <value.icon className="h-6 w-6 text-primary" strokeWidth={1.75} />
+        <div className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, index) => (
+            <article key={step.title} className="relative rounded-2xl border border-border bg-background p-6">
+              <div className="flex items-center justify-between">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-white">
+                  <step.icon className="h-4 w-4" />
+                </span>
+                <span className="text-xs font-bold text-slate-300">0{index + 1}</span>
               </div>
-              <h3 className="mt-4 text-lg font-bold text-foreground">
-                {value.title}
-              </h3>
-              <p className="mt-2 text-sm text-secondary">{value.description}</p>
-            </div>
+              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.15em] text-accent">{step.label}</p>
+              <h3 className="mt-2 font-bold text-foreground">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">{step.description}</p>
+            </article>
           ))}
         </div>
       </div>
