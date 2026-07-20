@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -30,6 +31,7 @@ type Demo = {
   color: string;
   soft: string;
   icon: typeof Car;
+  preview: string;
   metrics: { label: string; value: string; hint: string }[];
   activityTitle: string;
   activities: { title: string; detail: string; tag: string }[];
@@ -50,6 +52,7 @@ const demos: Demo[] = [
     color: "#dc2626",
     soft: "#fef2f2",
     icon: Car,
+    preview: "/projects/crm-autos.png",
     metrics: [
       { label: "Autos disponibles", value: "18", hint: "3 recién ingresados" },
       { label: "Leads activos", value: "27", hint: "8 para contactar hoy" },
@@ -81,6 +84,7 @@ const demos: Demo[] = [
     color: "#2563eb",
     soft: "#eff6ff",
     icon: Smartphone,
+    preview: "/projects/crm-punto-tecnico.png",
     metrics: [
       { label: "Ingresos de hoy", value: "12", hint: "2 con prioridad alta" },
       { label: "En reparación", value: "9", hint: "4 técnicos activos" },
@@ -112,6 +116,7 @@ const demos: Demo[] = [
     color: "#059669",
     soft: "#ecfdf5",
     icon: PawPrint,
+    preview: "/projects/vet-simple.png",
     metrics: [
       { label: "Turnos de hoy", value: "14", hint: "3 por confirmar" },
       { label: "Próximos controles", value: "8", hint: "En los próximos 7 días" },
@@ -188,11 +193,20 @@ export default function DemoLab() {
                   selected ? "border-primary bg-primary text-white shadow-lg" : "border-border bg-white text-foreground hover:border-primary/30 hover:bg-muted/60"
                 }`}
               >
-                <span
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-lg"
-                  style={{ backgroundColor: selected ? "rgba(255,255,255,.12)" : demo.soft, color: selected ? "white" : demo.color }}
-                >
-                  <Icon className="h-5 w-5" />
+                <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-black/5 bg-slate-100">
+                  <Image
+                    src={demo.preview}
+                    alt=""
+                    fill
+                    sizes="64px"
+                    className="object-cover object-top"
+                  />
+                  <span
+                    className="absolute bottom-1 left-1 grid h-5 w-5 place-items-center rounded-md text-white shadow"
+                    style={{ backgroundColor: demo.color }}
+                  >
+                    <Icon className="h-3 w-3" />
+                  </span>
                 </span>
                 <span>
                   <span className={`block text-[10px] font-bold uppercase tracking-wider ${selected ? "text-white/55" : "text-secondary"}`}>

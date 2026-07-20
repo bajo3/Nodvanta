@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border bg-[#f8fafc]">
@@ -49,41 +51,30 @@ export default function Hero() {
         </div>
 
         <div className="relative hidden min-h-[430px] lg:block" aria-hidden="true">
-          <div className="absolute left-10 top-0 w-[430px] rotate-2 rounded-2xl border border-slate-700 bg-slate-950 p-4 shadow-2xl">
-            <div className="mb-5 flex items-center justify-between">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500">Centro de acción</p>
-                <p className="mt-1 text-sm font-semibold text-white">Prioridades de hoy</p>
+          <div className="absolute left-10 top-0 w-[455px] rotate-2 overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">
+            <div className="flex items-center justify-between px-2 py-2">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               </div>
-              <span className="rounded-full bg-red-500/15 px-2.5 py-1 text-[10px] font-bold text-red-300">3 acciones</span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                CRM real · datos demo
+              </span>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                ["18", "Leads activos"],
-                ["7", "Seguimientos"],
-                ["$42M", "Pipeline"],
-              ].map(([value, label]) => (
-                <div key={label} className="rounded-xl border border-slate-800 bg-slate-900 p-3">
-                  <p className="text-xl font-bold text-white">{value}</p>
-                  <p className="mt-1 text-[10px] text-slate-500">{label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-3 space-y-2">
-              {[
-                ["Nuevo lead", "Mariana López · Toyota Corolla", "Ahora"],
-                ["Seguimiento", "Diego Martínez · Presupuesto", "11:30"],
-                ["Alerta automática", "VTV por vencer · AA 123 BB", "7 días"],
-              ].map(([title, detail, time], index) => (
-                <div key={title} className="flex items-center gap-3 rounded-xl bg-slate-900/80 p-3">
-                  <span className={`h-2.5 w-2.5 rounded-full ${index === 0 ? "bg-red-400" : index === 1 ? "bg-amber-400" : "bg-emerald-400"}`} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-white">{title}</p>
-                    <p className="truncate text-[10px] text-slate-500">{detail}</p>
-                  </div>
-                  <span className="text-[10px] text-slate-600">{time}</span>
-                </div>
-              ))}
+            <div className="relative h-[300px] overflow-hidden rounded-xl border border-slate-800">
+              <Image
+                src="/projects/crm-autos.png"
+                alt=""
+                fill
+                priority
+                sizes="455px"
+                className="object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent px-4 pb-4 pt-12">
+                <p className="text-xs font-bold text-white">CRM Automotor</p>
+                <p className="mt-1 text-[10px] text-slate-300">Stock, leads y operación comercial en una sola vista.</p>
+              </div>
             </div>
           </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -493,64 +494,29 @@ function ProjectVisual({ project }: { project: Project }) {
   const Icon = iconMap[project.icon];
 
   return (
-    <div
-      className="relative min-h-48 overflow-hidden border-b border-white/10 p-6 text-white"
-      style={{ backgroundColor: project.tone }}
-    >
-      <div className="absolute -right-14 -top-16 h-48 w-48 rounded-full border border-white/15" />
-      <div className="absolute -bottom-20 right-8 h-40 w-40 rounded-full bg-black/10" />
-      <div className="relative flex items-start justify-between">
-        <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/15 backdrop-blur-sm">
+    <div className="group/visual relative min-h-56 overflow-hidden border-b border-slate-800 bg-slate-950 text-white">
+      <Image
+        src={`/projects/${project.id}.png`}
+        alt={`Vista real de ${project.title}`}
+        fill
+        sizes={project.spotlight ? "(min-width: 1024px) 45vw, 100vw" : "(min-width: 1024px) 50vw, 100vw"}
+        className="object-cover object-top transition duration-500 group-hover/visual:scale-[1.02]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-transparent to-slate-950/80" />
+      <div className="relative flex items-start justify-between p-5">
+        <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 bg-slate-950/70 backdrop-blur-md">
           <Icon className="h-5 w-5" />
         </span>
-        <span className="rounded-full border border-white/20 bg-black/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em]">
+        <span className="rounded-full border border-white/15 bg-slate-950/70 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] backdrop-blur-md">
           {project.category}
         </span>
       </div>
-
-      {project.category === "Sistemas" ? (
-        <div className="relative mt-7 grid grid-cols-[.75fr_1.25fr] gap-2">
-          <div className="space-y-2">
-            <span className="block h-2 w-14 rounded-full bg-white/25" />
-            <span className="block h-2 w-10 rounded-full bg-white/15" />
-            <span className="block h-2 w-12 rounded-full bg-white/15" />
-          </div>
-          <div className="grid grid-cols-3 gap-1.5">
-            <span className="h-12 rounded-lg bg-white/15" />
-            <span className="h-12 rounded-lg bg-white/15" />
-            <span className="h-12 rounded-lg bg-white/25" />
-            <span className="col-span-3 h-9 rounded-lg bg-black/10" />
-          </div>
-        </div>
-      ) : project.category === "Automatización e IA" ? (
-        <div className="relative mt-7 flex items-center gap-2">
-          {[1, 2, 3].map((step) => (
-            <div key={step} className="contents">
-              <span className="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-white/15 text-xs font-bold">
-                {step}
-              </span>
-              {step < 3 ? <span className="h-px flex-1 bg-white/25" /> : null}
-            </div>
-          ))}
-        </div>
-      ) : project.category === "Webs" ? (
-        <div className="relative mt-8">
-          <span className="block h-2 w-20 rounded-full bg-white/25" />
-          <span className="mt-3 block h-6 w-4/5 rounded-md bg-white/85" />
-          <span className="mt-2 block h-6 w-3/5 rounded-md bg-white/85" />
-          <span className="mt-4 block h-8 w-24 rounded-lg bg-black/20" />
-        </div>
-      ) : (
-        <div className="relative mt-7 flex items-center justify-center gap-4">
-          <span className="grid h-14 w-14 place-items-center rounded-xl border border-white/20 bg-white/15">
-            <FileSpreadsheet className="h-6 w-6" />
-          </span>
-          <ArrowUpRight className="h-5 w-5" />
-          <span className="grid h-14 w-14 place-items-center rounded-xl bg-white text-slate-900">
-            <Icon className="h-6 w-6" />
-          </span>
-        </div>
-      )}
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+        <span className="rounded-full border border-white/15 bg-slate-950/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] backdrop-blur-md">
+          Captura real
+        </span>
+        <span className="h-1.5 w-12 rounded-full" style={{ backgroundColor: project.tone }} />
+      </div>
     </div>
   );
 }
@@ -669,60 +635,67 @@ export default function Projects() {
             return (
               <article
                 key={project.id}
-                className="flex min-h-[285px] flex-col rounded-2xl border border-border bg-background p-5 transition hover:-translate-y-0.5 hover:border-primary/25 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5"
+                className="group flex min-h-[430px] flex-col overflow-hidden rounded-2xl border border-border bg-background transition hover:-translate-y-0.5 hover:border-primary/25 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white"
-                    style={{ backgroundColor: project.tone }}
-                  >
-                    <Icon className="h-[18px] w-[18px]" />
+                <div className="relative h-40 overflow-hidden border-b border-border bg-slate-950">
+                  <Image
+                    src={`/projects/${project.id}.png`}
+                    alt={`Portada de ${project.title}`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover object-top transition duration-500 group-hover:scale-[1.025]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-slate-950/75 text-white backdrop-blur-md">
+                    <Icon className="h-4 w-4" />
                   </span>
-                  <span className="text-right text-[9px] font-bold uppercase tracking-[0.14em] text-secondary">
+                  <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-slate-950/75 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">
                     {project.category}
                   </span>
                 </div>
-                <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.15em]" style={{ color: project.tone }}>
-                  {project.eyebrow}
-                </p>
-                <h4 className="mt-2 text-lg font-bold text-foreground">{project.title}</h4>
-                <p className="mt-2 flex-1 text-xs leading-relaxed text-secondary">{project.description}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="rounded-full bg-muted px-2 py-1 text-[9px] font-bold text-secondary">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-5 flex items-center gap-4 border-t border-border pt-4">
-                  {project.live ? (
-                    <a
-                      href={project.live}
-                      target={project.live.startsWith("http") ? "_blank" : undefined}
-                      rel={project.live.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
-                    >
-                      Abrir
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  ) : null}
-                  {project.github ? (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:text-primary"
-                    >
-                      <Github className="h-3 w-3" />
-                      GitHub
-                    </a>
-                  ) : null}
-                  {!project.live && !project.github ? (
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      <CircleDollarSign className="h-3 w-3" />
-                      Proyecto local
-                    </span>
-                  ) : null}
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.15em]" style={{ color: project.tone }}>
+                    {project.eyebrow}
+                  </p>
+                  <h4 className="mt-2 text-lg font-bold text-foreground">{project.title}</h4>
+                  <p className="mt-2 flex-1 text-xs leading-relaxed text-secondary">{project.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span key={tag} className="rounded-full bg-muted px-2 py-1 text-[9px] font-bold text-secondary">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-5 flex items-center gap-4 border-t border-border pt-4">
+                    {project.live ? (
+                      <a
+                        href={project.live}
+                        target={project.live.startsWith("http") ? "_blank" : undefined}
+                        rel={project.live.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+                      >
+                        Abrir
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    ) : null}
+                    {project.github ? (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:text-primary"
+                      >
+                        <Github className="h-3 w-3" />
+                        GitHub
+                      </a>
+                    ) : null}
+                    {!project.live && !project.github ? (
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <CircleDollarSign className="h-3 w-3" />
+                        Proyecto local
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             );
