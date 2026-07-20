@@ -154,20 +154,6 @@ const projects: Project[] = [
     featured: true,
   },
   {
-    id: "emme-crm",
-    title: "Emme CRM",
-    eyebrow: "Control administrativo",
-    category: "Sistemas",
-    description:
-      "Panel operativo para registrar movimientos, consolidar gastos, analizar categorías y trabajar sobre datos de Google Sheets.",
-    tags: ["Dashboard", "Google Sheets", "Reportes", "Apps Script"],
-    icon: "wallet",
-    tone: "#7c3aed",
-    live: "https://emme-crm.vercel.app",
-    github: "https://github.com/bajo3/Emme-Crm",
-    featured: true,
-  },
-  {
     id: "hermes",
     title: "Hermes Secretario",
     eyebrow: "Agente personal",
@@ -596,8 +582,8 @@ export default function Projects() {
 
           <div className="grid grid-cols-3 overflow-hidden rounded-2xl border border-border bg-muted">
             {[
-              ["28", "proyectos"],
-              ["18", "deploys"],
+              ["27", "proyectos"],
+              ["17", "deploys"],
               ["4", "especialidades"],
             ].map(([value, label]) => (
               <div key={label} className="min-w-24 border-r border-border bg-white px-4 py-4 text-center last:border-r-0">

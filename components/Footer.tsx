@@ -3,7 +3,7 @@ import { Github, Mail } from "lucide-react";
 const footerLinks = [
   { href: "#soluciones", label: "Qué hacemos" },
   { href: "#demos", label: "Demos" },
-  { href: "#proyectos", label: "28 proyectos" },
+  { href: "#proyectos", label: "27 proyectos" },
   { href: "#nosotros", label: "Cómo trabajamos" },
   { href: "#demo", label: "Contacto" },
 ];
@@ -57,7 +57,7 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-border pt-5 text-[10px] text-secondary sm:flex-row">
           <p>© {new Date().getFullYear()} Nodvanta</p>
-          <p>28 proyectos · 18 deploys verificados · Buenos Aires, Argentina</p>
+          <p>27 proyectos · 17 deploys verificados · Buenos Aires, Argentina</p>
         </div>
       </div>
     </footer>

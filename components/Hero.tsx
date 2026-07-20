@@ -27,7 +27,7 @@ export default function Hero() {
               href="#proyectos"
               className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-6 py-3.5 text-base font-bold text-primary transition hover:border-primary/30 hover:bg-muted"
             >
-              Ver los 28 proyectos
+              Ver los 27 proyectos
             </a>
           </div>
           <p className="mt-4 text-sm text-secondary">
@@ -36,8 +36,8 @@ export default function Hero() {
 
           <div className="mt-8 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border">
             {[
-              ["28", "proyectos"],
-              ["18", "en producción"],
+              ["27", "proyectos"],
+              ["17", "en producción"],
               ["20+", "repos públicos"],
             ].map(([value, label]) => (
               <div key={label} className="bg-white px-3 py-3.5">
