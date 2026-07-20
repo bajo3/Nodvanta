@@ -1,5 +1,6 @@
 import { Github } from "lucide-react";
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 
 const links = [
   { href: "#soluciones", label: "Qué hacemos" },
@@ -12,11 +13,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-container items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="#" className="flex items-center gap-2 text-lg font-bold tracking-tight text-primary">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-xs text-white">N</span>
-          <span>
-            nod<span className="text-accent">vanta</span>
-          </span>
+        <Link href="#" aria-label="Nodvanta, inicio">
+          <BrandLogo className="h-10 w-40 sm:w-44" priority />
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">

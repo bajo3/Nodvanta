@@ -1,4 +1,5 @@
 import { Github, Mail } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 
 const footerLinks = [
   { href: "#soluciones", label: "Qué hacemos" },
@@ -14,11 +15,9 @@ export default function Footer() {
       <div className="mx-auto max-w-container">
         <div className="flex flex-col items-center justify-between gap-7 md:flex-row">
           <div>
-            <span className="text-lg font-bold text-primary">
-              nod<span className="text-accent">vanta</span>
-            </span>
-            <p className="mt-1 text-xs text-secondary">
-              Sistemas, automatización e IA para operaciones reales.
+            <BrandLogo className="h-12 w-48" />
+            <p className="mt-2 text-xs font-medium text-secondary">
+              Conectamos procesos. Creamos ventaja.
             </p>
           </div>
 

@@ -13,31 +13,32 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.nodvanta.com"
   ),
-  title: "Nodvanta — Sistemas, automatización e IA",
+  title: "Nodvanta — Conectamos procesos. Creamos ventaja.",
   description:
-    "CRM, automatizaciones, agentes de IA, herramientas internas y experiencias web construidas alrededor de operaciones reales.",
+    "Conectamos procesos y creamos ventaja con CRM, automatizaciones, agentes de IA, herramientas internas y experiencias web.",
   icons: {
-    icon: "/logo.svg",
+    icon: "/nodvanta-logo-oficial.png",
+    apple: "/nodvanta-logo-oficial.png",
   },
   openGraph: {
     type: "website",
     locale: "es_AR",
-    title: "Nodvanta — Sistemas, automatización e IA",
-    description: "Software que ordena negocios y automatiza trabajo real.",
+    title: "Nodvanta — Conectamos procesos. Creamos ventaja.",
+    description: "CRM, automatización e IA conectados a procesos reales.",
     siteName: "Nodvanta",
     images: [
       {
         url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Nodvanta — Software que ordena negocios y automatiza trabajo real",
+        width: 1729,
+        height: 910,
+        alt: "Nodvanta — Conectamos procesos. Creamos ventaja.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nodvanta — Sistemas, automatización e IA",
-    description: "Software que ordena negocios y automatiza trabajo real.",
+    title: "Nodvanta — Conectamos procesos. Creamos ventaja.",
+    description: "CRM, automatización e IA conectados a procesos reales.",
     images: ["/og.png"],
   },
 };

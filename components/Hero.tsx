@@ -11,10 +11,11 @@ export default function Hero() {
             Sistemas · automatización · IA
           </div>
           <h1 className="max-w-4xl text-4xl font-bold leading-[1.05] tracking-[-0.045em] text-foreground sm:text-5xl md:text-6xl">
-            Construimos software que ordena negocios y mueve trabajo real.
+            Conectamos procesos.{" "}
+            <span className="text-accent">Creamos ventaja.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-secondary md:text-xl">
-            Nodvanta transforma procesos desordenados en CRM, herramientas,
+            Transformamos procesos desordenados en CRM, herramientas,
             automatizaciones y experiencias digitales hechas alrededor de cada operación.
           </p>
 
