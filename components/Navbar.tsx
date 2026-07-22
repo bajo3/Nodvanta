@@ -3,8 +3,8 @@ import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 
 const links = [
+  { href: "#demos", label: "Demos reales" },
   { href: "#soluciones", label: "Qué hacemos" },
-  { href: "#demos", label: "Demos" },
   { href: "#proyectos", label: "Proyectos" },
   { href: "#nosotros", label: "Cómo trabajamos" },
 ];
@@ -41,10 +41,12 @@ export default function Navbar() {
             <Github className="h-4 w-4" />
           </a>
           <a
-            href="#demo"
+            href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20vi%20la%20web%20de%20Nodvanta%20y%20quiero%20hacerte%20una%20consulta."
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-red-700"
           >
-            Hablemos
+            WhatsApp
           </a>
         </div>
       </nav>

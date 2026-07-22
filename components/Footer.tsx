@@ -45,7 +45,7 @@ export default function Footer() {
               <Github className="h-4 w-4" />
             </a>
             <a
-              href="mailto:contacto@nodvanta.com"
+              href="mailto:felipelentini66@gmail.com"
               aria-label="Enviar email"
               className="grid h-9 w-9 place-items-center rounded-lg border border-border text-secondary transition hover:border-primary/25 hover:text-primary"
             >

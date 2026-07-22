@@ -21,20 +21,22 @@ export default function Hero() {
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#soluciones"
+              href="#demos"
               className="inline-flex items-center justify-center rounded-lg bg-accent px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-red-900/10 transition hover:-translate-y-0.5 hover:bg-red-700"
             >
-              Explorar lo que hacemos
+              Ver demos funcionando
             </a>
             <a
-              href="#proyectos"
+              href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20quiero%20contarte%20un%20proceso%20para%20automatizar."
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-6 py-3.5 text-base font-bold text-primary transition hover:border-primary/30 hover:bg-muted"
             >
-              Ver los 27 proyectos
+              Contarte mi proceso
             </a>
           </div>
           <p className="mt-4 text-sm text-secondary">
-            Productos propios · Casos reales · Código público
+            Capturas reales · Flujos interactivos · Datos protegidos
           </p>
 
           <div className="mt-8 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border">

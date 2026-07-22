@@ -1,4 +1,4 @@
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 
 export default function CtaFinal() {
   return (
@@ -15,18 +15,21 @@ export default function CtaFinal() {
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href="mailto:contacto@nodvanta.com?subject=Quiero%20una%20demo%20de%20Nodvanta"
+            href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20quiero%20una%20demo%20personalizada%20de%20Nodvanta."
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-base font-bold text-accent transition hover:-translate-y-0.5"
           >
-            Pedir una demo personalizada
+            <MessageCircle className="h-4 w-4" />
+            Pedir demo por WhatsApp
             <ArrowRight className="h-4 w-4" />
           </a>
           <a
-            href="mailto:contacto@nodvanta.com"
+            href="mailto:felipelentini66@gmail.com?subject=Quiero%20una%20demo%20de%20Nodvanta"
             className="inline-flex items-center gap-2 px-4 py-3 text-sm font-bold text-white/90"
           >
             <Mail className="h-4 w-4" />
-            contacto@nodvanta.com
+            felipelentini66@gmail.com
           </a>
         </div>
       </div>

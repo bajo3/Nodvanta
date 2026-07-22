@@ -22,6 +22,7 @@ import {
   MonitorSmartphone,
   PackageSearch,
   PawPrint,
+  Play,
   Printer,
   Search,
   ShieldCheck,
@@ -463,6 +464,17 @@ const filters: Array<"Todos" | Category> = [
   "Herramientas",
 ];
 
+const demoProjectIds = new Set([
+  "crm-autos",
+  "vet-simple",
+  "glassflow",
+  "hermes",
+  "crm-punto-tecnico",
+  "gestion-jd",
+  "jd-auto",
+  "whatsapp-memory",
+]);
+
 function LinkButton({
   href,
   children,
@@ -586,8 +598,14 @@ export default function Projects() {
                     ))}
                   </div>
                   <div className="mt-6 flex flex-wrap gap-2">
+                    {demoProjectIds.has(project.id) ? (
+                      <LinkButton href="#demos">
+                        Ver demo real
+                        <Play className="h-3.5 w-3.5" />
+                      </LinkButton>
+                    ) : null}
                     {project.live ? (
-                      <LinkButton href={project.live}>
+                      <LinkButton href={project.live} subtle={demoProjectIds.has(project.id)}>
                         Ver proyecto
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </LinkButton>
@@ -667,6 +685,15 @@ export default function Projects() {
                     ))}
                   </div>
                   <div className="mt-5 flex items-center gap-4 border-t border-border pt-4">
+                    {demoProjectIds.has(project.id) ? (
+                      <a
+                        href="#demos"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline"
+                      >
+                        Demo
+                        <Play className="h-3 w-3" />
+                      </a>
+                    ) : null}
                     {project.live ? (
                       <a
                         href={project.live}
