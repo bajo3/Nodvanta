@@ -27,6 +27,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
+import Reveal from "./Reveal";
 
 type DemoKey =
   | "autos"
@@ -341,34 +342,41 @@ export default function DemoLab() {
   };
 
   return (
-    <section id="demos" className="scroll-mt-20 bg-slate-950 px-4 py-24 text-white sm:px-6">
-      <div className="mx-auto max-w-container">
-        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-red-300">
-              <Eye className="h-3.5 w-3.5" />
-              Capturas reales · datos protegidos
-            </div>
-            <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl md:text-6xl">
-              Mirá el sistema real. Ejecutá el flujo.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-              Elegí una operación, recorré sus módulos y activá una automatización basada en productos que ya construimos.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            {[
-              ["8", "demos"],
-              ["32", "módulos"],
-              ["8", "flujos"],
-            ].map(([value, label]) => (
-              <div key={label} className="min-w-20 border-r border-white/10 px-4 py-4 text-center last:border-r-0">
-                <p className="text-2xl font-bold">{value}</p>
-                <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
+    <section
+      id="demos"
+      className="relative scroll-mt-20 overflow-hidden border-b border-border bg-gradient-to-b from-white via-background to-white px-4 py-24 text-foreground sm:px-6"
+    >
+      <div className="pointer-events-none absolute inset-0 aurora opacity-70" />
+      <div className="relative mx-auto max-w-container">
+        <Reveal>
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-accent shadow-sm">
+                <Eye className="h-3.5 w-3.5" />
+                Capturas reales · datos protegidos
               </div>
-            ))}
+              <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl md:text-6xl">
+                Mirá el sistema real.{" "}
+                <span className="text-accent">Ejecutá el flujo.</span>
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
+                Elegí una operación, recorré sus módulos y activá una automatización basada en productos que ya construimos.
+              </p>
+            </div>
+            <div className="grid grid-cols-3 overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+              {[
+                ["8", "demos"],
+                ["32", "módulos"],
+                ["8", "flujos"],
+              ].map(([value, label]) => (
+                <div key={label} className="min-w-20 border-r border-border px-4 py-4 text-center last:border-r-0">
+                  <p className="text-2xl font-bold">{value}</p>
+                  <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-secondary">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {demos.map((demo) => {
@@ -380,13 +388,13 @@ export default function DemoLab() {
                 type="button"
                 onClick={() => selectDemo(demo.key)}
                 aria-pressed={selected}
-                className={`group overflow-hidden rounded-2xl border text-left transition ${
+                className={`group lift overflow-hidden rounded-2xl border text-left ${
                   selected
-                    ? "border-white/35 bg-white/10 shadow-xl shadow-black/20"
-                    : "border-white/10 bg-white/[0.035] hover:border-white/20 hover:bg-white/[0.07]"
+                    ? "ring-brand -translate-y-1 border-accent/40 bg-white"
+                    : "border-border bg-white/70 hover:border-accent/25 hover:bg-white"
                 }`}
               >
-                <span className="relative block h-20 overflow-hidden bg-slate-900 sm:h-24">
+                <span className="relative block h-20 overflow-hidden bg-muted sm:h-24">
                   <Image
                     src={demo.preview}
                     alt=""
@@ -395,45 +403,51 @@ export default function DemoLab() {
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className={`object-cover object-top transition duration-500 ${selected ? "scale-[1.03]" : "group-hover:scale-[1.03]"}`}
                   />
-                  <span className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-white via-white/25 to-transparent" />
                   <span
-                    className="absolute bottom-2 left-2 grid h-7 w-7 place-items-center rounded-lg text-white shadow-lg"
+                    className="absolute bottom-2 left-2 grid h-7 w-7 place-items-center rounded-lg text-white shadow-lg transition-transform duration-300 group-hover:scale-110"
                     style={{ backgroundColor: demo.color }}
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </span>
                   {selected ? (
-                    <span className="absolute right-2 top-2 rounded-full bg-emerald-400 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-emerald-950">
+                    <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-emerald-400 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-emerald-950">
+                      <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-900" />
                       Activo
                     </span>
                   ) : null}
                 </span>
                 <span className="block p-3.5">
-                  <span className="block text-[9px] font-bold uppercase tracking-[0.13em] text-slate-500">{demo.vertical}</span>
-                  <span className="mt-1 block text-sm font-bold text-white">{demo.title}</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-[0.13em] text-secondary">{demo.vertical}</span>
+                  <span className="mt-1 block text-sm font-bold text-foreground">{demo.title}</span>
                 </span>
+                <span
+                  aria-hidden="true"
+                  className={`block h-0.5 origin-left transition-transform duration-500 ${selected ? "scale-x-100" : "scale-x-0"}`}
+                  style={{ backgroundColor: demo.color }}
+                />
               </button>
             );
           })}
         </div>
 
-        <div className="mt-7 overflow-hidden rounded-[26px] border border-white/10 bg-slate-900 shadow-2xl shadow-black/35">
-          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+        <div className="mt-7 overflow-hidden rounded-[26px] border border-border bg-white shadow-2xl shadow-slate-900/10">
+          <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/50 px-4 py-3 sm:px-5">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
             </div>
-            <div className="hidden rounded-md border border-white/10 bg-black/20 px-4 py-1.5 text-[10px] text-slate-500 sm:block">
+            <div className="hidden rounded-md border border-border bg-white px-4 py-1.5 text-[10px] text-secondary sm:block">
               demo.nodvanta.com/{active.key}
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-emerald-700">
               <ShieldCheck className="h-3 w-3" /> Datos demo
             </span>
           </div>
 
           <div className="grid xl:grid-cols-[minmax(0,1fr)_390px]">
-            <div className="min-w-0 border-b border-white/10 bg-slate-950 p-4 sm:p-6 xl:border-b-0 xl:border-r">
+            <div className="min-w-0 border-b border-border bg-white p-4 sm:p-6 xl:border-b-0 xl:border-r">
               <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="flex items-start gap-3">
                   <span
@@ -443,9 +457,9 @@ export default function DemoLab() {
                     <ActiveIcon className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">{active.vertical}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-secondary">{active.vertical}</p>
                     <h3 className="mt-1 text-2xl font-bold">{active.title}</h3>
-                    <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-400">{active.description}</p>
+                    <p className="mt-1 max-w-2xl text-xs leading-relaxed text-secondary">{active.description}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-2">
@@ -453,7 +467,7 @@ export default function DemoLab() {
                     href={active.preview}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-[10px] font-bold text-slate-300 transition hover:bg-white/5"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[10px] font-bold text-secondary transition hover:border-primary/25 hover:bg-muted"
                   >
                     Captura completa <ExternalLink className="h-3 w-3" />
                   </a>
@@ -462,7 +476,7 @@ export default function DemoLab() {
                       href={active.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[10px] font-bold text-slate-950 transition hover:bg-slate-200"
+                      className="shine inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[10px] font-bold text-white transition hover:bg-foreground"
                     >
                       Abrir sistema <ExternalLink className="h-3 w-3" />
                     </a>
@@ -470,8 +484,8 @@ export default function DemoLab() {
                 </div>
               </div>
 
-              <figure className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
-                <div className="relative aspect-[16/9] min-h-[260px] overflow-hidden sm:min-h-[390px]">
+              <figure className="group/shot overflow-hidden rounded-2xl border border-border bg-muted shadow-sm transition-shadow duration-500 hover:shadow-xl hover:shadow-slate-900/10">
+                <div key={active.key} className="step-in relative aspect-[16/9] min-h-[260px] overflow-hidden sm:min-h-[390px]">
                   <Image
                     key={active.preview}
                     src={active.preview}
@@ -479,53 +493,67 @@ export default function DemoLab() {
                     fill
                     priority={active.key === "autos"}
                     sizes="(min-width: 1280px) 70vw, 100vw"
-                    className="object-cover object-top"
+                    className="object-cover object-top transition-transform duration-[900ms] ease-out group-hover/shot:scale-[1.02]"
                   />
-                  <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-slate-950/80 to-transparent p-4">
-                    <span className="rounded-full border border-white/15 bg-slate-950/70 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] backdrop-blur-md">
+                  <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-slate-950/70 to-transparent p-4">
+                    <span className="rounded-full border border-white/20 bg-slate-950/70 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">
                       Pantalla real
                     </span>
-                    <span className="rounded-full border border-white/15 bg-slate-950/70 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-300 backdrop-blur-md">
+                    <span className="rounded-full border border-white/20 bg-slate-950/70 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-300 backdrop-blur-md">
                       Información segura
                     </span>
                   </div>
                 </div>
-                <figcaption className="grid border-t border-white/10 sm:grid-cols-4" aria-label="Módulos del sistema">
+                <figcaption className="grid border-t border-border bg-white sm:grid-cols-4" aria-label="Módulos del sistema">
                   {active.modules.map((module, index) => (
                     <button
                       key={module.label}
                       type="button"
                       onClick={() => setActiveModule(index)}
                       aria-pressed={activeModule === index}
-                      className={`flex items-center justify-between border-b border-white/10 px-4 py-3 text-left text-[11px] font-bold transition last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 ${
-                        activeModule === index ? "bg-white text-slate-950" : "text-slate-400 hover:bg-white/5 hover:text-white"
+                      className={`group flex items-center justify-between border-b border-border px-4 py-3 text-left text-[11px] font-bold transition-colors duration-300 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 ${
+                        activeModule === index
+                          ? "text-white"
+                          : "text-secondary hover:bg-muted hover:text-foreground"
                       }`}
+                      style={
+                        activeModule === index
+                          ? { backgroundColor: active.color }
+                          : undefined
+                      }
                     >
                       {module.label}
-                      <ChevronRight className="h-3.5 w-3.5" />
+                      <ChevronRight
+                        className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                          activeModule === index ? "translate-x-0.5" : "group-hover:translate-x-0.5"
+                        }`}
+                      />
                     </button>
                   ))}
                 </figcaption>
               </figure>
 
-              <div className="mt-4 flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+              <div
+                key={`${active.key}-${activeModule}`}
+                className="step-in mt-4 flex items-start gap-3 rounded-xl border border-border bg-muted/50 p-4"
+              >
                 <Eye className="mt-0.5 h-4 w-4 shrink-0" style={{ color: active.color }} />
                 <div>
                   <p className="text-xs font-bold">{active.modules[activeModule].label}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{active.modules[activeModule].detail}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-secondary">{active.modules[activeModule].detail}</p>
                 </div>
               </div>
             </div>
 
-            <aside className="bg-slate-900 p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+            <aside className="bg-muted/40 p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-secondary">
                 <Zap className="h-3.5 w-3.5" />
                 Automatización interactiva
               </div>
               <h4 className="mt-4 text-2xl font-bold">{active.automation.title}</h4>
-              <div className="mt-4 rounded-xl border border-amber-400/15 bg-amber-400/5 p-3.5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-amber-300">Disparador</p>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">{active.automation.trigger}</p>
+              <div className="mt-4 rounded-xl border border-amber-300/60 bg-amber-50 p-3.5">
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-amber-700">Disparador</p>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-amber-950/80">{active.automation.trigger}</p>
               </div>
 
               <div className="mt-5 space-y-2">
@@ -537,10 +565,10 @@ export default function DemoLab() {
                       key={step.label}
                       className={`flex items-start gap-3 rounded-xl border p-3 transition-all duration-300 ${
                         isActive
-                          ? "border-white/25 bg-white/10"
+                          ? "scale-[1.025] border-accent/40 bg-white shadow-lg shadow-red-900/10"
                           : isDone
-                            ? "border-emerald-400/20 bg-emerald-400/5"
-                            : "border-white/10 bg-slate-950/35"
+                            ? "border-emerald-200 bg-emerald-50"
+                            : "border-border bg-white/70"
                       }`}
                     >
                       <span
@@ -548,15 +576,15 @@ export default function DemoLab() {
                           isDone
                             ? "bg-emerald-500 text-white"
                             : isActive
-                              ? "animate-pulse bg-white text-slate-950"
-                              : "bg-slate-800 text-slate-500"
+                              ? "animate-pulse bg-accent text-white"
+                              : "bg-muted text-secondary"
                         }`}
                       >
                         {isDone ? <Check className="h-3.5 w-3.5" /> : index + 1}
                       </span>
                       <div>
-                        <p className={`text-xs font-bold ${isDone || isActive ? "text-white" : "text-slate-500"}`}>{step.label}</p>
-                        <p className="mt-0.5 text-[10px] leading-relaxed text-slate-500">{step.detail}</p>
+                        <p className={`text-xs font-bold ${isDone || isActive ? "text-foreground" : "text-secondary"}`}>{step.label}</p>
+                        <p className="mt-0.5 text-[10px] leading-relaxed text-secondary">{step.detail}</p>
                       </div>
                     </div>
                   );
@@ -564,11 +592,11 @@ export default function DemoLab() {
               </div>
 
               {completed ? (
-                <div className="mt-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
+                <div className="step-in mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-700">
                     <Check className="h-4 w-4" /> Flujo completado
                   </div>
-                  <p className="mt-2 text-[10px] leading-relaxed text-emerald-100/70">{active.automation.result}</p>
+                  <p className="mt-2 text-[10px] leading-relaxed text-emerald-900/70">{active.automation.result}</p>
                 </div>
               ) : null}
 
@@ -576,24 +604,24 @@ export default function DemoLab() {
                 type="button"
                 onClick={() => setRunningStep(completed || runningStep >= 0 ? -1 : 0)}
                 disabled={runningStep >= 0 && !completed}
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
+                className="shine mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold text-white shadow-lg shadow-slate-900/10 transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
                 style={{ backgroundColor: active.color }}
               >
                 {completed ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 {completed ? "Repetir automatización" : runningStep >= 0 ? "Ejecutando flujo..." : "Ejecutar automatización"}
               </button>
-              <p className="mt-3 text-center text-[9px] text-slate-600">Simulación segura · no modifica información real</p>
+              <p className="mt-3 text-center text-[9px] text-secondary">Simulación segura · no modifica información real</p>
 
               <div className="mt-6 grid gap-2">
                 {active.outcomes.map((outcome, index) => {
                   const icons = [Gauge, Clock3, PackageCheck];
                   const OutcomeIcon = icons[index];
                   return (
-                    <div key={outcome.label} className="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-950/30 px-3 py-2.5">
-                      <OutcomeIcon className="h-4 w-4 text-slate-500" />
+                    <div key={outcome.label} className="flex items-center gap-3 rounded-xl border border-border bg-white px-3 py-2.5">
+                      <OutcomeIcon className="h-4 w-4 text-secondary" />
                       <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
-                        <span className="text-[10px] text-slate-500">{outcome.label}</span>
-                        <span className="text-right text-[10px] font-bold text-white">{outcome.value}</span>
+                        <span className="text-[10px] text-secondary">{outcome.label}</span>
+                        <span className="text-right text-[10px] font-bold text-foreground">{outcome.value}</span>
                       </div>
                     </div>
                   );
@@ -609,29 +637,38 @@ export default function DemoLab() {
             { icon: Workflow, title: "Procesos ejecutables", text: "Cada estado dispara la próxima acción sin depender de memoria." },
             { icon: BriefcaseBusiness, title: "Equipo coordinado", text: "Ventas, operación y administración trabajan sobre el mismo contexto." },
             { icon: Sparkles, title: "IA con propósito", text: "Clasifica, resume y propone; tu equipo conserva el control final." },
-          ].map(({ icon: Icon, title, text }) => (
-            <article key={title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
-              <Icon className="h-5 w-5 text-red-300" />
-              <h3 className="mt-4 text-sm font-bold">{title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500">{text}</p>
-            </article>
+          ].map(({ icon: Icon, title, text }, index) => (
+            <Reveal key={title} delay={index * 70} className="h-full">
+              <article className="spotlight edge-glow h-full rounded-2xl border border-border bg-white p-5">
+                <Icon className="h-5 w-5 text-accent" />
+                <h3 className="mt-4 text-sm font-bold">{title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-secondary">{text}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl bg-white p-6 text-slate-950 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-lg font-bold">Tu proceso también puede tener una demo así.</p>
-            <p className="mt-1 text-sm text-slate-500">Mapeamos el recorrido, detectamos qué automatizar primero y te mostramos una propuesta concreta.</p>
+        <Reveal>
+          <div className="spotlight relative mt-8 flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl border border-border bg-white p-6 text-foreground shadow-lg shadow-slate-900/5 sm:flex-row sm:items-center">
+            <div
+              aria-hidden="true"
+              className="dot-grid pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-[0.18] [mask-image:linear-gradient(to_left,black,transparent)]"
+            />
+            <div className="relative">
+              <p className="text-lg font-bold">Tu proceso también puede tener una demo así.</p>
+              <p className="mt-1 text-sm text-secondary">Mapeamos el recorrido, detectamos qué automatizar primero y te mostramos una propuesta concreta.</p>
+            </div>
+            <a
+              href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20vi%20las%20demos%20de%20Nodvanta%20y%20quiero%20automatizar%20mi%20proceso."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shine group relative inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white shadow-lg shadow-red-900/15 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-xl hover:shadow-red-900/25 active:translate-y-0"
+            >
+              Contarte mi proceso
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
           </div>
-          <a
-            href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20vi%20las%20demos%20de%20Nodvanta%20y%20quiero%20automatizar%20mi%20proceso."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-red-700"
-          >
-            Contarte mi proceso <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { Github, Mail } from "lucide-react";
+import { Github, Mail, MessageCircle } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
 const footerLinks = [
@@ -19,6 +19,24 @@ export default function Footer() {
             <p className="mt-2 text-xs font-medium text-secondary">
               Conectamos procesos. Creamos ventaja.
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium">
+              <a
+                href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20quiero%20hacerte%20una%20consulta."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-accent"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                +54 249 462 1182
+              </a>
+              <a
+                href="mailto:nodvanta@gmail.com"
+                className="inline-flex items-center gap-1.5 text-secondary transition-colors hover:text-accent"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                nodvanta@gmail.com
+              </a>
+            </div>
           </div>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
@@ -45,7 +63,7 @@ export default function Footer() {
               <Github className="h-4 w-4" />
             </a>
             <a
-              href="mailto:felipelentini66@gmail.com"
+              href="mailto:nodvanta@gmail.com"
               aria-label="Enviar email"
               className="grid h-9 w-9 place-items-center rounded-lg border border-border text-secondary transition hover:border-primary/25 hover:text-primary"
             >

@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   description:
     "Conectamos procesos y creamos ventaja con CRM, automatizaciones, agentes de IA, herramientas internas y experiencias web.",
   icons: {
-    icon: "/nodvanta-logo-oficial.png",
-    apple: "/nodvanta-logo-oficial.png",
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
   },
   openGraph: {
     type: "website",

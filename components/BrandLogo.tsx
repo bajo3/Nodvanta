@@ -10,17 +10,14 @@ export default function BrandLogo({
   priority = false,
 }: BrandLogoProps) {
   return (
-    <span
-      className={`relative block overflow-hidden ${className}`}
-      aria-label="Nodvanta"
-    >
+    <span className={`relative block ${className}`} aria-label="Nodvanta">
       <Image
-        src="/nodvanta-logo-oficial.png"
+        src="/nodvanta-logo.png"
         alt="Nodvanta"
-        width={1672}
-        height={941}
+        fill
         priority={priority}
-        className="absolute left-1/2 top-1/2 h-auto w-[140%] max-w-none -translate-x-1/2 -translate-y-1/2"
+        sizes="200px"
+        className="object-contain object-left"
       />
     </span>
   );
