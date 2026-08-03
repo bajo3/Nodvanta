@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   title: "Nodvanta — Conectamos procesos. Creamos ventaja.",
   description:
     "Conectamos procesos y creamos ventaja con CRM, automatizaciones, agentes de IA, herramientas internas y experiencias web.",
+  verification: {
+    other: {
+      "facebook-domain-verification": "qgf7xqj72uvjg10pmf0nxpsb2tx5f4",
+    },
+  },
   icons: {
     icon: "/icon.png",
     apple: "/apple-icon.png",
