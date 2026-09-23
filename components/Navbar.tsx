@@ -1,15 +1,22 @@
-import { Github } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { Github, Menu, X } from "lucide-react";
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 
 const links = [
+  { href: "#rubros", label: "Rubros" },
   { href: "#demos", label: "Demos reales" },
   { href: "#soluciones", label: "Qué hacemos" },
   { href: "#proyectos", label: "Proyectos" },
-  { href: "#nosotros", label: "Cómo trabajamos" },
+  { href: "#planes", label: "Cómo empezar" },
+  { href: "#preguntas", label: "Preguntas" },
 ];
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-container items-center justify-between px-4 py-3.5 sm:px-6">
@@ -18,7 +25,7 @@ export default function Navbar() {
           aria-label="Nodvanta, inicio"
           className="rounded-lg transition-transform duration-300 hover:scale-[1.03] active:scale-100"
         >
-          <BrandLogo className="h-10 w-40 sm:w-44" priority />
+          <BrandLogo className="h-9 w-32 sm:h-10 sm:w-44" priority />
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">
@@ -45,15 +52,39 @@ export default function Navbar() {
             <Github className="h-4 w-4" />
           </a>
           <a
-            href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20vi%20la%20web%20de%20Nodvanta%20y%20quiero%20hacerte%20una%20consulta."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shine rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-red-900/10 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-md hover:shadow-red-900/20 active:translate-y-0"
+            href="#contacto"
+            className="shine whitespace-nowrap rounded-lg bg-accent px-3 py-2.5 text-sm font-bold text-white sm:px-4 shadow-sm shadow-red-900/10 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-md hover:shadow-red-900/20 active:translate-y-0"
           >
-            WhatsApp
+            Pedir propuesta
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-white text-primary lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </nav>
+
+      {open ? (
+        <ul id="menu-movil" className="step-in border-t border-border bg-white px-4 py-3 lg:hidden">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-3 text-base font-bold text-primary transition hover:bg-muted"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </header>
   );
 }

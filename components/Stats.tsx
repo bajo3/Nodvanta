@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Blocks, Bot, LockKeyhole, Route } from "lucide-react";
 import Reveal from "./Reveal";
 
@@ -27,6 +28,13 @@ const proof = [
 export default function Stats() {
   return (
     <section id="resultados" className="relative overflow-hidden bg-slate-950 px-6 py-24 text-white">
+      <Image
+        src="/visuals/red-nodos.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover opacity-35"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-70"

@@ -2,6 +2,12 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import DemoLab from "@/components/DemoLab";
 import Solutions from "@/components/Solutions";
+import PainPoints from "@/components/PainPoints";
+import Industries from "@/components/Industries";
+import Offer from "@/components/Offer";
+import Comparison from "@/components/Comparison";
+import Faq from "@/components/Faq";
+import FloatingCta from "@/components/FloatingCta";
 import Projects from "@/components/Projects";
 import Narrative from "@/components/Narrative";
 import Stats from "@/components/Stats";
@@ -22,14 +28,20 @@ export default function Home() {
       <Navbar />
       <main id="contenido">
         <Hero />
+        <PainPoints />
+        <Industries />
         <DemoLab />
         <Solutions />
         <Projects />
         <Narrative />
+        <Comparison />
+        <Offer />
         <Stats />
+        <Faq />
         <CtaFinal />
       </main>
       <Footer />
+      <FloatingCta />
     </>
   );
 }

@@ -747,7 +747,7 @@ export default function Projects() {
               Ver GitHub
             </a>
             <a
-              href="#demo"
+              href="#contacto"
               className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs font-bold text-white hover:bg-red-700"
             >
               Quiero algo así

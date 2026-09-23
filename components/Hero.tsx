@@ -43,31 +43,30 @@ export default function Hero() {
 
           <Reveal delay={120}>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-secondary md:text-xl">
-              Transformamos procesos desordenados en CRM, herramientas,
-              automatizaciones y experiencias digitales hechas alrededor de cada operación.
+              Construimos el CRM, las automatizaciones y los agentes de IA que tu
+              negocio necesita para responder más rápido, vender más y dejar de
+              depender de planillas.
             </p>
           </Reveal>
 
           <Reveal delay={180}>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#demos"
+                href="#contacto"
                 className="shine group inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-red-900/15 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-xl hover:shadow-red-900/25 active:translate-y-0"
               >
-                Ver demos funcionando
+                Pedir mi propuesta
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <a
-                href="https://wa.me/542494621182?text=Hola%20Felipe%2C%20quiero%20contarte%20un%20proceso%20para%20automatizar."
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#demos"
                 className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-6 py-3.5 text-base font-bold text-primary shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-muted hover:shadow-md active:translate-y-0"
               >
-                Contarte mi proceso
+                Ver demos funcionando
               </a>
             </div>
             <p className="mt-4 text-sm text-secondary">
-              Capturas reales · Flujos interactivos · Datos protegidos
+              Charla inicial sin compromiso · Propuesta con precio y plazos cerrados
             </p>
           </Reveal>
 

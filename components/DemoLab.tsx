@@ -341,6 +341,19 @@ export default function DemoLab() {
     setRunningStep(-1);
   };
 
+  // Otras secciones (p. ej. "Soluciones por rubro") abren una demo puntual.
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const key = (event as CustomEvent<string>).detail;
+      if (!demos.some((demo) => demo.key === key)) return;
+      setActiveKey(key as DemoKey);
+      setActiveModule(0);
+      setRunningStep(-1);
+    };
+    window.addEventListener("nodvanta:demo", onOpen);
+    return () => window.removeEventListener("nodvanta:demo", onOpen);
+  }, []);
+
   return (
     <section
       id="demos"

@@ -61,7 +61,7 @@ export default function Solutions() {
               construimos el sistema y conectamos lo que ya usa tu equipo.
             </p>
             <a
-              href="#demo"
+              href="#contacto"
               className="group mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-accent"
             >
               Contanos qué querés ordenar

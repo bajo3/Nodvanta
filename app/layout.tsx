@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
+import MetaPixel from "@/components/MetaPixel";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -13,9 +14,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.nodvanta.com"
   ),
-  title: "Nodvanta — Conectamos procesos. Creamos ventaja.",
+  title: "Nodvanta — CRM a medida, automatización e IA para tu negocio",
   description:
-    "Conectamos procesos y creamos ventaja con CRM, automatizaciones, agentes de IA, herramientas internas y experiencias web.",
+    "Ordenamos tu operación con CRM a medida, automatizaciones, WhatsApp conectado y agentes de IA. Mirá demos reales y pedí tu propuesta.",
+  keywords: [
+    "CRM a medida",
+    "automatización de procesos",
+    "agentes de IA",
+    "integración WhatsApp",
+    "software a medida Argentina",
+    "desarrollo web",
+  ],
+  alternates: { canonical: "/" },
   verification: {
     other: {
       "facebook-domain-verification": "qgf7xqj72uvjg10pmf0nxpsb2tx5f4",
@@ -34,9 +44,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og.png",
-        width: 1729,
-        height: 910,
-        alt: "Nodvanta — Conectamos procesos. Creamos ventaja.",
+        width: 1200,
+        height: 630,
+        alt: "Nodvanta — CRM a medida, automatización e IA para tu negocio",
       },
     ],
   },
@@ -48,6 +58,22 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Nodvanta",
+  url: "https://www.nodvanta.com",
+  logo: "https://www.nodvanta.com/nodvanta-logo.png",
+  image: "https://www.nodvanta.com/og.png",
+  description:
+    "CRM a medida, automatizaciones, agentes de IA, integraciones con WhatsApp y experiencias web para empresas.",
+  email: "nodvanta@gmail.com",
+  telephone: "+54 249 462 1182",
+  areaServed: "AR",
+  address: { "@type": "PostalAddress", addressCountry: "AR" },
+  sameAs: ["https://github.com/bajo3"],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -55,7 +81,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={dmSans.variable}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        {children}
+        <MetaPixel />
+      </body>
     </html>
   );
 }

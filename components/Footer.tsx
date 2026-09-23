@@ -6,7 +6,9 @@ const footerLinks = [
   { href: "#demos", label: "Demos" },
   { href: "#proyectos", label: "27 proyectos" },
   { href: "#nosotros", label: "Cómo trabajamos" },
-  { href: "#demo", label: "Contacto" },
+  { href: "#planes", label: "Cómo empezar" },
+  { href: "#preguntas", label: "Preguntas" },
+  { href: "#contacto", label: "Contacto" },
 ];
 
 export default function Footer() {
